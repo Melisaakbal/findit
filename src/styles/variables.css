@@ -1,0 +1,53 @@
+/* VARIABLES — owner: Melisa.
+   Everyone uses ONLY these variables for colors, fonts and spacing,
+   e.g. color: var(--color-text); padding: var(--space-md);
+   Dark mode: the "dark" class on <body> switches the colors below. */
+
+:root {
+  /* Colors (light) */
+  --color-bg: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-text: #1d2330;
+  --color-muted: #5d6677;
+  --color-border: #dde1e8;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-on-primary: #ffffff;
+  --color-lost: #dc2626;
+  --color-found: #16a34a;
+  --color-error: #dc2626;
+
+  /* Fonts */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 2rem;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  /* Other */
+  --radius: 12px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --max-width: 1100px;
+}
+
+body.dark {
+  --color-bg: #12151c;
+  --color-surface: #1c212b;
+  --color-text: #e8ebf1;
+  --color-muted: #a0a8b8;
+  --color-border: #2e3542;
+  --color-primary: #60a5fa;
+  --color-primary-hover: #93c5fd;
+  --color-on-primary: #0b1220;
+  --color-lost: #f87171;
+  --color-found: #4ade80;
+  --color-error: #f87171;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
