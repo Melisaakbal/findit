@@ -1,0 +1,31 @@
+.lost-items-title {
+  margin: 0 0 var(--space-lg);
+  font-size: var(--font-size-xl);
+  color: var(--color-text);
+}
+
+.lost-items-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.page-message {
+  color: var(--color-muted);
+}
+
+.page-message-error {
+  color: var(--color-error);
+}
+
+@media (min-width: 640px) {
+  .lost-items-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lost-items-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
