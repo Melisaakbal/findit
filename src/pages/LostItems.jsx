@@ -1,10 +1,17 @@
-// LOST ITEMS — owner: Ceren (9 Dec).
+// LOST ITEMS — owner: Ceren.
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { getItems } from '../services/items.js';
 import ItemCard from '../components/ItemCard.jsx';
+import SearchBar from '../components/SearchBar.jsx';
+import CategoryFilter from '../components/CategoryFilter.jsx';
 import './LostItems.css';
 
 export default function LostItems() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = searchParams.get('q') || '';
+  const [category, setCategory] = useState('');
+
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState('loading'); // loading | success | error
   const [error, setError] = useState(null);
@@ -29,9 +36,31 @@ export default function LostItems() {
     };
   }, []);
 
+  function handleSearchChange(value) {
+    if (value) {
+      setSearchParams({ q: value });
+    } else {
+      setSearchParams({});
+    }
+  }
+
+  // Derived state: calculated from items, query and category. Not stored.
+  const keyword = query.trim().toLowerCase();
+  const filteredItems = items.filter((item) => {
+    if (category && item.category !== category) return false;
+    if (!keyword) return true;
+    return [item.title, item.description, item.category, item.location]
+      .some((field) => (field || '').toLowerCase().includes(keyword));
+  });
+
   return (
     <section className="page">
       <h1 className="lost-items-title">Lost Items</h1>
+
+      <div className="page-controls">
+        <SearchBar value={query} onChange={handleSearchChange} />
+        <CategoryFilter value={category} onChange={setCategory} />
+      </div>
 
       {status === 'loading' && <p className="page-message">Loading...</p>}
 
@@ -45,9 +74,13 @@ export default function LostItems() {
         <p className="page-message">No lost items right now.</p>
       )}
 
-      {status === 'success' && items.length > 0 && (
+      {status === 'success' && items.length > 0 && filteredItems.length === 0 && (
+        <p className="page-message">No items match your search or filter.</p>
+      )}
+
+      {status === 'success' && filteredItems.length > 0 && (
         <div className="lost-items-grid">
-          {items.map((item) => (
+          {filteredItems.map((item) => (
             <ItemCard key={item.itemId} item={item} />
           ))}
         </div>

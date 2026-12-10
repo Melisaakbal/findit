@@ -4,6 +4,17 @@
   color: var(--color-text);
 }
 
+.page-controls {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.page-controls .search-bar,
+.page-controls .category-filter {
+  margin-bottom: 0;
+}
+
 .lost-items-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -19,6 +30,11 @@
 }
 
 @media (min-width: 640px) {
+  .page-controls {
+    grid-template-columns: 1fr 240px;
+    align-items: start;
+  }
+
   .lost-items-grid {
     grid-template-columns: repeat(2, 1fr);
   }

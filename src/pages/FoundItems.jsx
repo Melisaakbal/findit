@@ -1,14 +1,19 @@
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { getItems } from '../services/items.js';
 import ItemCard from '../components/ItemCard.jsx';
 import SearchBar from '../components/SearchBar.jsx';
+import CategoryFilter from '../components/CategoryFilter.jsx';
 import './FoundItems.css';
 
 export default function FoundItems() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const query = searchParams.get('q') || '';
+  const [category, setCategory] = useState('');
+
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState('loading'); // loading | success | error
   const [error, setError] = useState(null);
-  const [query, setQuery] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -30,9 +35,18 @@ export default function FoundItems() {
     };
   }, []);
 
-  // Derived state: filtered list is calculated from items + query, not stored
+  function handleSearchChange(value) {
+    if (value) {
+      setSearchParams({ q: value });
+    } else {
+      setSearchParams({});
+    }
+  }
+
+  // Derived state: calculated from items, query and category. Not stored.
   const keyword = query.trim().toLowerCase();
   const filteredItems = items.filter((item) => {
+    if (category && item.category !== category) return false;
     if (!keyword) return true;
     return [item.title, item.description, item.category, item.location]
       .some((field) => (field || '').toLowerCase().includes(keyword));
@@ -42,7 +56,10 @@ export default function FoundItems() {
     <section className="page">
       <h1 className="found-items-title">Found Items</h1>
 
-      <SearchBar value={query} onChange={setQuery} />
+      <div className="page-controls">
+        <SearchBar value={query} onChange={handleSearchChange} />
+        <CategoryFilter value={category} onChange={setCategory} />
+      </div>
 
       {status === 'loading' && <p className="found-items-message">Loading...</p>}
 
@@ -57,7 +74,7 @@ export default function FoundItems() {
       )}
 
       {status === 'success' && items.length > 0 && filteredItems.length === 0 && (
-        <p className="found-items-message">No items match "{query}".</p>
+        <p className="found-items-message">No items match your search or filter.</p>
       )}
 
       {status === 'success' && filteredItems.length > 0 && (
