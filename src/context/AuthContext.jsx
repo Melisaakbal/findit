@@ -1,23 +1,39 @@
-// AUTH CONTEXT — owner: Asya. Fake draft for now (no Firebase yet).
-// useAuth() -> { user, login, register, logout }. user is null when logged out.
-// Asya will connect this to Firebase Auth; the names will NOT change.
-import { createContext, useContext, useState } from 'react';
+
+import { createContext, useContext, useEffect, useState } from 'react';
+import {
+  createUserWithEmailAndPassword,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+} from 'firebase/auth';
+
+import { auth } from '../firebase.js';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
 
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+    });
+
+    return unsubscribe;
+  }, []);
+
   async function login(email, password) {
-    setUser({ uid: 'mock-user', email });
+    const result = await signInWithEmailAndPassword(auth, email, password);
+    return result.user;
   }
 
   async function register(email, password) {
-    setUser({ uid: 'mock-user', email });
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+    return result.user;
   }
 
   async function logout() {
-    setUser(null);
+    await signOut(auth);
   }
 
   return (
