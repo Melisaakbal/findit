@@ -1,6 +1,7 @@
 // NAVBAR — owner: Melisa.
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import ThemeToggle from './ThemeToggle.jsx';
 import './Navbar.css';
 
 const links = [
@@ -28,6 +29,7 @@ export default function Navbar() {
         </Link>
 
         <div className="navbar-right">
+          <ThemeToggle />
           <button
             className="navbar-menu-button"
             aria-label="Open menu"
