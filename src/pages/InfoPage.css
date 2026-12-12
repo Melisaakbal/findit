@@ -1,0 +1,25 @@
+/* INFO PAGES (About Us, How It Works, FAQ) — owner: Melisa. */
+.info-page {
+  max-width: 760px;
+}
+
+.info-page h1 {
+  margin-top: 0;
+}
+
+.info-page h2 {
+  margin-top: var(--space-lg);
+}
+
+.info-page p,
+.info-page li {
+  color: var(--color-muted);
+}
+
+.info-page li {
+  margin-bottom: var(--space-sm);
+}
+
+.info-page .btn {
+  margin-top: var(--space-md);
+}
