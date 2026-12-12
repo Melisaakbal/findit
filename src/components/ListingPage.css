@@ -1,47 +1,49 @@
-.lost-items-title {
+/* Shared styles for listing pages (Lost Items, Found Items). Owner: Ceren. */
+
+.listing-title {
   margin: 0 0 var(--space-lg);
   font-size: var(--font-size-xl);
   color: var(--color-text);
 }
 
-.page-controls {
+.listing-controls {
   display: grid;
   gap: var(--space-md);
   margin-bottom: var(--space-lg);
 }
 
-.page-controls .search-bar,
-.page-controls .category-filter {
+.listing-controls .search-bar,
+.listing-controls .category-filter {
   margin-bottom: 0;
 }
 
-.lost-items-grid {
+.listing-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--space-md);
 }
 
-.page-message {
+.listing-message {
   color: var(--color-muted);
 }
 
-.page-message-error {
+.listing-message-error {
   color: var(--color-error);
 }
 
 @media (min-width: 640px) {
-  .page-controls {
+  .listing-controls {
     grid-template-columns: 1fr 240px;
     align-items: start;
   }
 
-  .lost-items-grid {
+  .listing-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .lost-items-grid {
+  .listing-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }

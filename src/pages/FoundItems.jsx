@@ -1,10 +1,11 @@
+// FOUND ITEMS — owner: Ceren.
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getItems } from '../services/items.js';
 import ItemCard from '../components/ItemCard.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import CategoryFilter from '../components/CategoryFilter.jsx';
-import './FoundItems.css';
+import '../components/ListingPage.css';
 
 export default function FoundItems() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -54,31 +55,31 @@ export default function FoundItems() {
 
   return (
     <section className="page">
-      <h1 className="found-items-title">Found Items</h1>
+      <h1 className="listing-title">Found Items</h1>
 
-      <div className="page-controls">
+      <div className="listing-controls">
         <SearchBar value={query} onChange={handleSearchChange} />
         <CategoryFilter value={category} onChange={setCategory} />
       </div>
 
-      {status === 'loading' && <p className="found-items-message">Loading...</p>}
+      {status === 'loading' && <p className="listing-message">Loading...</p>}
 
       {status === 'error' && (
-        <p className="found-items-message found-items-error">
+        <p className="listing-message listing-message-error">
           Something went wrong: {error.message}
         </p>
       )}
 
       {status === 'success' && items.length === 0 && (
-        <p className="found-items-message">No found items right now.</p>
+        <p className="listing-message">No found items right now.</p>
       )}
 
       {status === 'success' && items.length > 0 && filteredItems.length === 0 && (
-        <p className="found-items-message">No items match your search or filter.</p>
+        <p className="listing-message">No items match your search or filter.</p>
       )}
 
       {status === 'success' && filteredItems.length > 0 && (
-        <div className="found-items-grid">
+        <div className="listing-grid">
           {filteredItems.map((item) => (
             <ItemCard key={item.itemId} item={item} />
           ))}

@@ -5,7 +5,7 @@ import { getItems } from '../services/items.js';
 import ItemCard from '../components/ItemCard.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import CategoryFilter from '../components/CategoryFilter.jsx';
-import './LostItems.css';
+import '../components/ListingPage.css';
 
 export default function LostItems() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -55,31 +55,31 @@ export default function LostItems() {
 
   return (
     <section className="page">
-      <h1 className="lost-items-title">Lost Items</h1>
+      <h1 className="listing-title">Lost Items</h1>
 
-      <div className="page-controls">
+      <div className="listing-controls">
         <SearchBar value={query} onChange={handleSearchChange} />
         <CategoryFilter value={category} onChange={setCategory} />
       </div>
 
-      {status === 'loading' && <p className="page-message">Loading...</p>}
+      {status === 'loading' && <p className="listing-message">Loading...</p>}
 
       {status === 'error' && (
-        <p className="page-message page-message-error">
+        <p className="listing-message listing-message-error">
           Something went wrong: {error.message}
         </p>
       )}
 
       {status === 'success' && items.length === 0 && (
-        <p className="page-message">No lost items right now.</p>
+        <p className="listing-message">No lost items right now.</p>
       )}
 
       {status === 'success' && items.length > 0 && filteredItems.length === 0 && (
-        <p className="page-message">No items match your search or filter.</p>
+        <p className="listing-message">No items match your search or filter.</p>
       )}
 
       {status === 'success' && filteredItems.length > 0 && (
-        <div className="lost-items-grid">
+        <div className="listing-grid">
           {filteredItems.map((item) => (
             <ItemCard key={item.itemId} item={item} />
           ))}
