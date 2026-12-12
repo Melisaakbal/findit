@@ -1,9 +1,10 @@
 // NAVBAR — owner: Melisa.
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 import './Navbar.css';
-
+ 
 const links = [
   { to: '/', label: 'Home' },
   { to: '/lost', label: 'Lost Items' },
@@ -13,21 +14,29 @@ const links = [
   { to: '/about', label: 'About Us' },
   { to: '/faq', label: 'FAQ' },
 ];
-
+ 
 export default function Navbar() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
-
+ 
   function closeMenu() {
     setMenuOpen(false);
   }
-
+ 
+  async function handleLogout() {
+    await logout();
+    closeMenu();
+    navigate('/');
+  }
+ 
   return (
     <header className="navbar">
       <nav className="navbar-inner">
         <Link to="/" className="navbar-logo" onClick={closeMenu}>
           FindIt
         </Link>
-
+ 
         <div className="navbar-right">
           <ThemeToggle />
           <button
@@ -39,7 +48,7 @@ export default function Navbar() {
             {menuOpen ? '✕' : '☰'}
           </button>
         </div>
-
+ 
         <ul className={menuOpen ? 'navbar-links open' : 'navbar-links'}>
           {links.map((link) => (
             <li key={link.to}>
@@ -49,12 +58,19 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <NavLink to="/login" onClick={closeMenu}>
-              Log In
-            </NavLink>
+            {user ? (
+              <button className="navbar-logout" onClick={handleLogout}>
+                Log Out
+              </button>
+            ) : (
+              <NavLink to="/login" onClick={closeMenu}>
+                Log In
+              </NavLink>
+            )}
           </li>
         </ul>
       </nav>
     </header>
   );
 }
+ 
