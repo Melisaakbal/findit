@@ -1,12 +1,19 @@
 // HOME — owner: Melisa.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { getCounts } from '../services/items.js';
+import StatCard from '../components/StatCard.jsx';
 import './Home.css';
-
+ 
 export default function Home() {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
-
+  const [counts, setCounts] = useState({ lost: 0, found: 0 });
+ 
+  useEffect(() => {
+    getCounts().then((result) => setCounts(result));
+  }, []);
+ 
   function handleSubmit(event) {
     event.preventDefault();
     const keyword = search.trim();
@@ -16,7 +23,7 @@ export default function Home() {
       navigate('/lost?q=' + encodeURIComponent(keyword));
     }
   }
-
+ 
   return (
     <div className="home">
       <section className="home-hero">
@@ -25,7 +32,7 @@ export default function Home() {
           FindIt brings all campus lost and found reports together in one place.
           Search the listings or report an item in a few steps.
         </p>
-
+ 
         <form className="home-search" onSubmit={handleSubmit}>
           <input
             type="search"
@@ -38,7 +45,7 @@ export default function Home() {
             Search
           </button>
         </form>
-
+ 
         <div className="home-actions">
           <Link to="/report" className="btn">
             Report an Item
@@ -48,6 +55,12 @@ export default function Home() {
           </Link>
         </div>
       </section>
+ 
+      <section className="home-stats">
+        <StatCard label="Lost Items" count={counts.lost} />
+        <StatCard label="Found Items" count={counts.found} />
+      </section>
     </div>
   );
 }
+ 
