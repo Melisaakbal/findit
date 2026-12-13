@@ -54,16 +54,16 @@ export default function ReportItem() {
       return;
     }
 
-    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+  const allowedTypes = ['image/jpeg', 'image/png'];
 
     if (!allowedTypes.includes(selectedFile.type)) {
-      setError('Only JPG, PNG, and WebP images are allowed.');
+      setError('Only JPG and PNG images are allowed.');
       event.target.value = '';
       return;
     }
 
-    if (selectedFile.size > 5 * 1024 * 1024) {
-      setError('Image size must not exceed 5 MB.');
+    if (selectedFile.size > 2 * 1024 * 1024) {
+      setError('Image size must not exceed 2 MB.');
       event.target.value = '';
       return;
     }
@@ -208,7 +208,7 @@ export default function ReportItem() {
           accept="image/jpeg,image/png,image/webp"
           onChange={handleFileChange}
         />
-        <small>JPG, PNG, or WebP. Maximum size: 5 MB.</small>
+        <small>JPG, PNG, or WebP. Maximum size: 2 MB.</small>
 
         {previewUrl && (
           <div className="image-preview">
