@@ -1,11 +1,12 @@
 
-import { useEffect, useState } from 'react';
+import {  useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 
 import { useAuth } from '../context/AuthContext.jsx';
 import { addItem } from '../services/items.js';
 import { CATEGORIES } from '../data/categories.js';
 import './ReportItem.css';
+import ImagePreview from '../components/ImagePreview.jsx';
 
 export default function ReportItem() {
   const { user } = useAuth();
@@ -22,17 +23,10 @@ export default function ReportItem() {
   });
 
   const [file, setFile] = useState(null);
-  const [previewUrl, setPreviewUrl] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    return () => {
-      if (previewUrl) {
-        URL.revokeObjectURL(previewUrl);
-      }
-    };
-  }, [previewUrl]);
+
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -50,7 +44,6 @@ export default function ReportItem() {
 
     if (!selectedFile) {
       setFile(null);
-      setPreviewUrl('');
       return;
     }
 
@@ -69,7 +62,7 @@ export default function ReportItem() {
     }
 
     setFile(selectedFile);
-    setPreviewUrl(URL.createObjectURL(selectedFile));
+  
   }
 
   async function handleSubmit(event) {
@@ -208,13 +201,9 @@ export default function ReportItem() {
           accept="image/jpeg,image/png,image/webp"
           onChange={handleFileChange}
         />
-        <small>JPG, PNG, or WebP. Maximum size: 2 MB.</small>
+        <small>JPG or PNG. Maximum size: 2 MB.</small>
 
-        {previewUrl && (
-          <div className="image-preview">
-            <img src={previewUrl} alt="Selected item preview" />
-          </div>
-        )}
+       <ImagePreview file={file} />
 
         {error && <p className="form-error">{error}</p>}
 
