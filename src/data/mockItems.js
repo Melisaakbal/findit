@@ -1,5 +1,5 @@
 // SHARED MOCK DATA, used until Asya connects Firestore (see services/items.js).
-// Every object follows the Item shape in CLAUDE.md.
+// Every object follows the shared Item shape (itemId, title, description, type, ...).
 // imageUrl is empty on purpose so cards also show the "no photo" state.
 
 export const mockItems = [
