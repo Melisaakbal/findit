@@ -1,0 +1,97 @@
+/* NAVBAR — owner: Melisa. Mobile-first. */
+.navbar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.navbar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.navbar-menu-button {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+}
+
+/* Phone: links are hidden until the menu button is pressed */
+.navbar-links {
+  display: none;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: var(--space-sm) 0;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.navbar-links.open {
+  display: flex;
+}
+
+.navbar-links a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.navbar-links a.active {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.navbar-logout {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Desktop: links in one row, no menu button */
+@media (min-width: 900px) {
+  .navbar-inner {
+    flex-wrap: nowrap;
+    gap: var(--space-lg);
+  }
+
+  .navbar-links {
+    display: flex;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 0;
+    margin-left: auto;
+  }
+
+  .navbar-right {
+    order: 3;
+  }
+
+  .navbar-menu-button {
+    display: none;
+  }
+}
