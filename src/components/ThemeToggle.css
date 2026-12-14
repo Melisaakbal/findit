@@ -1,0 +1,9 @@
+/* THEME TOGGLE — owner: Melisa. */
+.theme-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
