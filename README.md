@@ -8,7 +8,7 @@ Web Programming 2026 Final Project.
 
 ## Features
 
-- Home page with search bar and statistic cards (lost, found, total items)
+- Home page with search bar and statistic cards (lost and found items)
 - Lost Items and Found Items listing pages
 - Search by keyword and filter by category
 - Item Details page with photo preview
@@ -38,6 +38,11 @@ Web Programming 2026 Final Project.
 ```bash
 git clone https://github.com/Melisaakbal/findit.git
 cd findit
+```
+
+Create a `.env.local` file in the project root by copying `.env.example`, and fill in the values. The values are shared with the instructor separately and are not stored in the repository.
+
+```bash
 npm install
 npm run dev
 ```
